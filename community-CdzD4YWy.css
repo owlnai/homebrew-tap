@@ -1,0 +1,276 @@
+.cm-dialog {
+    --w: 460px
+}
+
+.cm-found {
+    z-index: 3;
+    top: var(--community-top, 118px);
+    position: fixed;
+    left: 50%;
+    translate: -50%
+}
+
+.cm-found .ui-plank {
+    height: 40px
+}
+
+.cm-count {
+    justify-content: space-between;
+    align-items: baseline;
+    display: flex
+}
+
+.cm-count small {
+    font-variant-numeric: tabular-nums
+}
+
+.cm-rules {
+    text-wrap: pretty;
+    align-items: center;
+    gap: 14px;
+    display: flex
+}
+
+.cm-rules svg {
+    flex: none
+}
+
+.cm-invite {
+    gap: 11px
+}
+
+.cm-mine {
+    text-align: left;
+    grid-template-columns: auto 1fr;
+    gap: 6px 14px;
+    display: grid
+}
+
+.cm-mine>div {
+    min-width: 0
+}
+
+.cm-mine>div p {
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden
+}
+
+.cm-mine>:is(footer, .ui-error) {
+    grid-column: 1/-1
+}
+
+.cm-list .ui-link {
+    align-items: center;
+    gap: 13px;
+    display: flex
+}
+
+.cm-list li+li {
+    border-top: 2px solid var(--sand)
+}
+
+.cm-list svg {
+    flex: none
+}
+
+.cm-list span {
+    min-width: 0;
+    display: grid
+}
+
+.cm-list :is(b, small) {
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden
+}
+
+.cm-list b {
+    font-weight: 600
+}
+
+.cm-list small {
+    color: var(--ink-soft);
+    font-size: 14px;
+    font-weight: 400
+}
+
+.cm-list+.ui-slip,
+.cm-list~.ui-slip {
+    width: 100%;
+    margin-top: 10px
+}
+
+.cm-opened {
+    pointer-events: none;
+    place-items: center;
+    margin: -8px 0 -30px;
+    display: grid
+}
+
+.cm-opened svg {
+    z-index: 1;
+    animation: .5s ease-out cm-unwrap;
+    position: relative
+}
+
+.cm-gift-note {
+    padding-top: 32px
+}
+
+.cm-gift-note blockquote {
+    min-height: 93px
+}
+
+.cm-from {
+    min-height: 36px;
+    color: var(--wood);
+    font: 600 16px/1.4 var(--ui-text);
+    text-underline-offset: 4px;
+    background: 0 0;
+    border: 0;
+    justify-self: end;
+    padding: 0 4px;
+    text-decoration: underline;
+    text-decoration-thickness: 2px
+}
+
+.cm-from:hover {
+    color: var(--wood-lit)
+}
+
+.cm-visit {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    height: auto;
+    min-height: 48px;
+    padding: 8px 18px 12px;
+    line-height: 1.15
+}
+
+.cm-url {
+    color: var(--ink-soft);
+    text-align: center;
+    gap: 2px;
+    margin-top: -4px;
+    font-size: 14px;
+    display: grid
+}
+
+.cm-url b {
+    overflow-wrap: anywhere;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    font-weight: 400;
+    display: -webkit-box;
+    overflow: hidden
+}
+
+.cm-letter {
+    clip-path: polygon(2px 0, 100% 1px, calc(100% - 2px) 100%, 0 calc(100% - 2px));
+    background: linear-gradient(#d9c190 3px, #f3e3bf 0);
+    gap: 6px;
+    padding: 16px 18px 11px;
+    display: grid
+}
+
+.cm-letter:has(textarea:focus-visible) {
+    background: linear-gradient(var(--sea) 3px, #fffdf6 0)
+}
+
+.cm-letter :is(textarea, blockquote) {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 155px;
+    color: var(--ink);
+    resize: none;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+    -webkit-user-select: text;
+    user-select: text;
+    background: repeating-linear-gradient(#0000 0 30px, #dcc697 30px 31px) local;
+    border: 0;
+    outline: 0;
+    margin: 0;
+    padding: 0;
+    font: 500 17px/31px Segoe Print, Bradley Hand, cursive
+}
+
+.cm-letter textarea::placeholder {
+    color: #806650
+}
+
+.cm-letter small {
+    color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+    justify-self: end;
+    font-size: 14px
+}
+
+.cm-sent {
+    text-align: center;
+    justify-items: center;
+    gap: 6px;
+    padding: 6px 0 4px;
+    display: grid
+}
+
+.cm-sent span {
+    animation: 3s ease-in-out infinite cm-float
+}
+
+.cm-sent strong {
+    font: 400 20px/1.15 var(--ui-title)
+}
+
+.cm-sent p {
+    color: var(--ink-soft)
+}
+
+.cm-report {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    display: flex
+}
+
+.cm-report p {
+    width: 100%;
+    font-weight: 600
+}
+
+@keyframes cm-unwrap {
+    0% {
+        transform: scale(.6)rotate(-9deg)
+    }
+    45% {
+        transform: scale(1.12)rotate(6deg)
+    }
+    75% {
+        transform: scale(.97)rotate(-2deg)
+    }
+}
+
+@keyframes cm-float {
+    50% {
+        transform: translateY(-6px)rotate(-5deg)
+    }
+}
+
+@media (width>=900px) {
+    .cm-dialog[data-place=side] {
+        --w: 420px;
+        max-height: calc(100dvh - 110px);
+        margin: 84px 20px auto auto
+    }
+    .cm-dialog[data-place=side]::backdrop {
+        background: linear-gradient(90deg, #0000 45%, #0b1d2a66)
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+    .cm-dialog *,
+    .cm-found {
+        animation: none !important
+    }
+}
